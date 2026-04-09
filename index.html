@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NASTECH - Modern Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6fb;color:#0f172a}
+
+/* WELCOME */
+#welcome{
+position:fixed;inset:0;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:url('https://img.freepik.com/premium-photo/wavy-flowing-curve-pattern-with-particles-blue-purple-pink-transparent-background-representing-technology-science-music-modernity_1257429-54046.jpg') center/cover;
+text-align:center;z-index:999
+}
+#welcome h1{font-size:50px;color:#456b7c;background:rgba(255,255,255,0.85);padding:10px 20px;border-radius:10px}
+#welcome p{margin:10px 0 20px;background:rgba(255,255,255,0.75);padding:8px 15px;border-radius:8px}
+.enter-btn,.exit-btn{padding:12px 25px;border:none;border-radius:8px;margin:5px;cursor:pointer;font-weight:600}
+.enter-btn{background:#43697a;color:#fff}
+.exit-btn{background:#ef4444;color:#fff}
+
+/* HEADER */
+header{background:#fff;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.1);position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:600;color:#0ea5e9}
+nav button{margin-left:10px;padding:8px 12px;border:none;border-radius:6px;cursor:pointer;background:#e2e8f0}
+
+/* HERO */
+.hero{padding:40px 20px;text-align:center;background:linear-gradient(135deg,#38bdf8,#818cf8);color:white}
+
+/* FRAME */
+.main-frame{
+max-width:1100px;
+margin:20px auto;
+background:#fff;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+overflow:hidden
+}
+
+.frame-tabs{display:flex;background:#0ea5e9}
+.frame-tabs button{flex:1;padding:14px;border:none;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.frame-tabs button.active{background:rgba(0,0,0,.2)}
+
+.frame-content{padding:20px;min-height:400px}
+
+.tab{display:none}
+.tab.active{display:block}
+
+.products,.articles{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+gap:20px
+}
+
+/* CARD */
+.card{
+background:#fff;border-radius:12px;overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+cursor:pointer;
+transition:.3s
+}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:150px;object-fit:cover}
+.card-body{padding:10px}
+.price{color:#16a34a;font-weight:600}
+.btn{background:#0ea5e9;border:none;padding:8px;width:100%;margin-top:10px;border-radius:6px;cursor:pointer;color:#fff}
+
+/* CART */
+.cart-overlay{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,0.55);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:2000;
+backdrop-filter: blur(6px);
+}
+
+.cart-frame{
+width:450px;
+max-height:85vh;
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+}
+
+.cart-header,.cart-footer{
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-weight:600;
+border-bottom:1px solid #eee;
+}
+
+.cart-body{flex:1;overflow:auto;padding:10px}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+margin-bottom:10px;
+border-radius:10px;
+background:#f8fafc;
+}
+
+.cart-left{display:flex;gap:10px;align-items:center}
+.cart-img{width:45px;height:45px;border-radius:8px;object-fit:cover}
+
+.remove-btn{
+background:#ef4444;color:#fff;border:none;
+padding:5px 8px;border-radius:6px;cursor:pointer;margin-left:8px
+}
+
+.close-btn{background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer}
+
+.checkout-btn{width:100%;padding:10px;border:none;background:#0ea5e9;color:#fff;border-radius:8px}
+
+/* TOAST */
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:#16a34a;
+color:#fff;
+padding:12px 18px;
+border-radius:10px;
+opacity:0;
+transition:.3s;
+z-index:9999;
+pointer-events:none;
+}
+.toast.show{
+opacity:1;
+bottom:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<div id="welcome">
+<h1>NASTECH</h1>
+<p>Your modern marketplace</p>
+<button class="enter-btn" onclick="enterSite()">Enter</button>
+</div>
+
+<header>
+<div class="logo">NASTECH</div>
+<nav>
+<button onclick="openCart()">Cart</button>
+<button onclick="goBackToWelcome()">Back</button>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Discover & Shop Products</h1>
+<p>Everything in one animated frame</p>
+</div>
+
+<div class="main-frame">
+
+<div class="frame-tabs">
+<button class="active" onclick="switchTab('store',this)">Store</button>
+<button onclick="switchTab('articles',this)">Articles</button>
+<button onclick="switchTab('info',this)">Info</button>
+</div>
+
+<div class="frame-content">
+
+<div id="store" class="tab active">
+<div class="products" id="productList"></div>
+</div>
+
+<div id="articles" class="tab">
+<div class="articles" id="articlesList"></div>
+</div>
+
+<div id="info" class="tab">
+<h2>About This Shop</h2>
+<p> A Modern e-commerce Website that provides a reliable products and news!.</p>
+</div>
+
+</div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart(event)">
+<div class="cart-frame" onclick="event.stopPropagation()">
+
+<div class="cart-header">
+<span>🛒 Cart</span>
+<button class="close-btn" onclick="closeCart()">✕</button>
+</div>
+
+<div class="cart-body" id="cartItems"></div>
+
+<div class="cart-footer">
+<span>Total: <span id="total">$0</span></span>
+<button class="checkout-btn" onclick="checkout()">Checkout</button>
+</div>
+
+</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast">Successfully added to cart!</div>
+
+<script>
+/* PRODUCTS (EXPANDED) */
+let products=[
+{name:"Headphones",price:50,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e",desc:"High quality sound"},
+{name:"Keyboard",price:30,image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",desc:"Mechanical keyboard"},
+{name:"Laptop",price:600,image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853",desc:"Powerful performance"},
+{name:"Smart Watch",price:120,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30",desc:"Track fitness"},
+{name:"Gaming Mouse",price:40,image:"https://images.unsplash.com/photo-1527814050087-3793815479db",desc:"High precision"},
+{name:"Phone",price:350,image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",desc:"Latest smartphone"},
+{name:"Camera",price:500,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32",desc:"Capture moments"},
+
+];
+
+/* ARTICLES */
+let articles=[
+{title:"Tech Trends",desc:"Latest updates",image:"https://images.unsplash.com/photo-1526378722484-bd91ca387e72",content:"Technology is evolving fast..."},
+{title:"Shopping Guide",desc:"Smart buying tips",image:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",content:"Always check reviews..."},
+{title:"Best Gadgets",desc:"Top devices",image:"https://images.unsplash.com/photo-1518770660439-4636190af475",content:"Here are the best gadgets right now! 1.smartphones 2.laptops 3.headphones..."}
+];
+
+let cart=[];
+
+/* NAV */
+function enterSite(){document.getElementById("welcome").style.display="none"}
+function exitSite(){alert("Bye!")}
+function goBackToWelcome(){document.getElementById("welcome").style.display="flex"}
+
+/* TABS */
+function switchTab(tab,btn){
+document.querySelectorAll(".frame-tabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+document.getElementById(tab).classList.add("active");
+}
+
+/* PRODUCTS */
+function renderProducts(){
+const list=document.getElementById("productList");
+list.innerHTML="";
+products.forEach((p,i)=>{
+list.innerHTML+=`
+<div class="card">
+<img src="${p.image}">
+<div class="card-body">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<p class="price">$${p.price}</p>
+<button class="btn" onclick="addToCart(${i})">Add to Cart</button>
+</div>
+</div>`;
+});
+}
+
+/* ARTICLES (CLICKABLE FIXED) */
+function renderArticles(){
+const list=document.getElementById("articlesList");
+list.innerHTML="";
+articles.forEach((a,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`
+<img src="${a.image}">
+<div class="card-body">
+<h3>${a.title}</h3>
+<p>${a.desc}</p>
+`;
+card.onclick=()=>openArticle(i);
+list.appendChild(card);
+});
+}
+
+function openArticle(i){
+const a=articles[i];
+const modal=document.createElement("div");
+modal.className="cart-overlay";
+modal.style.display="flex";
+
+modal.innerHTML=`
+<div class="cart-frame" style="max-width:600px">
+<div class="cart-header">
+<span>${a.title}</span>
+<button class="close-btn" onclick="this.closest('.cart-overlay').remove()">✕</button>
+</div>
+<div style="padding:15px">
+<img src="${a.image}" style="width:100%;border-radius:10px">
+<p style="margin-top:10px;line-height:1.6">${a.content}</p>
+</div>
+</div>
+`;
+
+modal.onclick=()=>modal.remove();
+document.body.appendChild(modal);
+}
+
+/* CART */
+function addToCart(i){
+const p=products[i];
+let ex=cart.find(c=>c.name===p.name);
+if(ex)ex.qty++;
+else cart.push({...p,qty:1});
+renderCart();
+showToast();
+}
+
+function renderCart(){
+const box=document.getElementById("cartItems");
+let total=0;
+box.innerHTML="";
+cart.forEach((c,i)=>{
+total+=c.price*c.qty;
+box.innerHTML+=`
+<div class="cart-item">
+<div class="cart-left">
+<img class="cart-img" src="${c.image}">
+<div>${c.name}</div>
+</div>
+<div>
+<button onclick="changeQty(${i},-1)">-</button>
+<span>${c.qty}</span>
+<button onclick="changeQty(${i},1)">+</button>
+<button class="remove-btn" onclick="removeItem(${i})">Remove</button>
+</div>
+</div>`;
+});
+document.getElementById("total").innerText="$"+total;
+}
+
+function changeQty(i,n){
+cart[i].qty+=n;
+if(cart[i].qty<=0)cart.splice(i,1);
+renderCart();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+renderCart();
+}
+
+function openCart(){document.getElementById("cartOverlay").style.display="flex"}
+function closeCart(e){if(!e||e.target.id==="cartOverlay")document.getElementById("cartOverlay").style.display="none"}
+function checkout(){
+if(cart.length===0)return alert("Empty cart");
+alert("Order placed!");
+cart=[];
+renderCart();
+}
+
+/* TOAST */
+function showToast(){
+const t=document.getElementById("toast");
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),1500);
+}
+
+/* INIT */
+renderProducts();
+renderArticles();
+</script>
+
+</body>
+</html>
